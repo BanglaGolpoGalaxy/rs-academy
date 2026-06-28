@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>রেজিস্টার | RS Academy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>RS Academy</h1>
+      <nav><a href="/index.html">হোম</a></nav>
+    </div>
+  </header>
+  <main class="container form-page">
+    <h2>রেজিস্টার</h2>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="নাম" required>
+      <input type="email" id="email" placeholder="ইমেইল" required>
+      <input type="password" id="password" placeholder="পাসওয়ার্ড" required>
+      <button type="submit">রেজিস্টার</button>
+    </form>
+    <p>ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="/login.html">লগইন</a></p>
+  </main>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message);
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        window.location.href = '/student-dashboard.html';
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+</html>

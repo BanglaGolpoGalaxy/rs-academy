@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>স্টুডেন্ট ড্যাশবোর্ড | RS Academy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>RS Academy - Student</h1>
+      <nav>
+        <button id="logoutBtn">লগআউট</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2>সাবজেক্ট</h2>
+    <div id="subjects-list"></div>
+    <div id="content-area" style="display:none;">
+      <button id="backBtn">← পিছনে</button>
+      <h3 id="subject-title"></h3>
+      <div class="tabs">
+        <button class="tab active" data-tab="notes">নোট</button>
+        <button class="tab" data-tab="quizzes">কুইজ</button>
+        <button class="tab" data-tab="attempts">আমার ফলাফল</button>
+      </div>
+      <div id="tab-notes" class="tab-content"></div>
+      <div id="tab-quizzes" class="tab-content" style="display:none;"></div>
+      <div id="tab-attempts" class="tab-content" style="display:none;"></div>
+    </div>
+  </main>
+  <script src="/js/student.js"></script>
+</body>
+</html>

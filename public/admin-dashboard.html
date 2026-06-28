@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অ্যাডমিন ড্যাশবোর্ড | RS Academy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>RS Academy - Admin</h1>
+      <nav>
+        <button id="logoutBtn">লগআউট</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section id="subjects-management">
+      <h2>সাবজেক্ট ম্যানেজমেন্ট</h2>
+      <form id="addSubjectForm">
+        <input type="text" id="subjectName" placeholder="সাবজেক্ট নাম" required>
+        <input type="text" id="subjectDesc" placeholder="বিবরণ">
+        <button type="submit">যোগ করুন</button>
+      </form>
+      <ul id="subjectsList"></ul>
+    </section>
+
+    <section id="notes-management">
+      <h2>নোট ম্যানেজমেন্ট</h2>
+      <form id="addNoteForm">
+        <input type="text" id="noteTitle" placeholder="নোট টাইটেল" required>
+        <select id="noteSubject" required></select>
+        <label><input type="checkbox" id="noteIsPublic"> পাবলিক</label>
+        <input type="file" id="notePdf" accept="application/pdf" required>
+        <button type="submit">আপলোড</button>
+      </form>
+      <div id="notesList"></div>
+    </section>
+
+    <section id="quizzes-management">
+      <h2>কুইজ ম্যানেজমেন্ট</h2>
+      <form id="addQuizForm">
+        <input type="text" id="quizTitle" placeholder="কুইজ টাইটেল" required>
+        <select id="quizSubject" required></select>
+        <input type="number" id="quizTime" placeholder="সময় (মিনিট)" value="10">
+        <label><input type="checkbox" id="quizIsPublic"> পাবলিক</label>
+        <button type="submit">কুইজ তৈরি</button>
+      </form>
+      <div id="quizzesList"></div>
+    </section>
+
+    <section id="attempts-view">
+      <h2>ছাত্রদের কুইজ ফলাফল</h2>
+      <select id="attemptQuizFilter">
+        <option value="">-- কুইজ সিলেক্ট করুন --</option>
+      </select>
+      <div id="attemptsList"></div>
+    </section>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
